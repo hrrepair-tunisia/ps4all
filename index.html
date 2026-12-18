@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1" name="viewport"/>
+<title>HR Repair Tunisia | PS4 WebKit Exploit</title>
+<meta content="HR Repair Tunisia – PS4 WebKit Exploit and professional PlayStation service." name="description">
+<meta content="HR Repair Tunisia" name="author"/>
+<meta content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, HR Repair Exploit, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse" name="keywords"/>
+<!-- Facebook / Discord / WhatsApp -->
+<meta content="website" property="og:type"/>
+<meta content="HR Repair Tunisia" property="og:title"/>
+<meta content="HR Repair Exploit is a feature-rich PS4 exploit host for supported firmware versions." property="og:description"/>
+<meta content="https://hrrepair-tunisia.github.io/ps4all/includes/assets/hrrepair/hrrepair-logo.png" property="og:image"/>
+<meta content="./" property="og:url"/>
+<!-- Twitter / X -->
+<meta content="summary" name="twitter:card"/>
+<meta content="HR Repair Tunisia" name="twitter:title"/>
+<meta content="HR Repair Exploit is a feature-rich PS4 exploit host for supported firmware versions." name="twitter:description"/>
+<meta content="https://hrrepair-tunisia.github.io/ps4all/includes/assets/hrrepair/hrrepair-logo.png" name="twitter:image"/>
+<link href="./includes/assets/hrrepair/hrrepair-favicon.png" rel="icon" type="image/x-icon"/>
+<link href="" id="main-stylesheet" rel="stylesheet"/>
+<link href="" id="color-stylesheet" rel="stylesheet"/>
+<script>
+        // Prevent "Theme Flash" by applying the href before the body renders
+        var savedTheme = localStorage.getItem('theme') || "index";
+        var savedColor = localStorage.getItem('color') || "default";
+        if (savedTheme) {
+            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
+        }
+        if (savedColor) {
+            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
+        }
+        var rtlLangs = ["ar", "fa"];
+        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
+            document.dir = "rtl";
+        else
+            document.dir = "ltr";
+
+        // redirect to http request
+        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
+        var isCurrentHTTPS = window.location.protocol === 'https:';
+        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                window.abortLoading = true;
+                window.location.href = window.location.href.replace(/^https:/, "http:");
+            } else {
+                localStorage.setItem("dontHTTPS", "1");
+            }
+        }
+    </script>
+</meta><link href="./includes/css/hrrepair-brand.css" rel="stylesheet"/></head>
+<body class="bg-gray-900 text-white">
+<main class="mainContainer">
+<section class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700 opacity-100" id="initial-screen"><div class="hr-brand-header"><img alt="HR Repair Tunisia" class="hr-brand-logo" src="./includes/assets/hrrepair/hrrepair-logo.png"/><div class="hr-brand-copy"><div class="hr-brand-name">HR REPAIR <span>TUNISIA</span></div><div class="hr-brand-tagline">L'EXPERTISE PLAYSTATION • SERVICE PROFESSIONNEL</div><div class="hr-firmware-support" dir="auto"><span lang="ar">إصدارات النظام المدعومة: 5.05 – 14.04</span><span lang="en">Supported Firmware: 5.05 – 14.04</span></div></div></div>
+<!-- Header Buttons -->
+<header class="absolute top-6 left-6 flex space-x-3 rtl:space-x-reverse z-10">
+<div>
+<button class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" onclick="settingsPopup()" title="Settings">
+<svg class="bi bi-gear" fill="currentColor" height="20" viewbox="0 0 16 16" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"></path>
+<path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"></path>
+</svg>
+</button>
+<button class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" onclick="aboutPopup()" title="About">
+<svg fill="currentColor" height="20" viewbox="0 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z"></path>
+</svg>
+</button>
+<button class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" onclick="themePopup()" title="Theme Customization">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<circle cx="13.5" cy="6.5" fill="currentColor" r=".5"></circle>
+<circle cx="17.5" cy="10.5" fill="currentColor" r=".5"></circle>
+<circle cx="8.5" cy="7.5" fill="currentColor" r=".5"></circle>
+<circle cx="6.5" cy="12.5" fill="currentColor" r=".5"></circle>
+<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z"></path>
+</svg>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" id="updateCache">
+                    Update Cache
+                </button>
+</header>
+<!-- PS Button -->
+<button id="pslogo">
+<div class="relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102" id="ps-logo-container">
+<svg class="w-32 h-32 transition-all duration-500 ease-in-out" fill="#3B82F6" id="ps-logo" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<g id="SVGRepo_iconCarrier">
+<path d="M0.69116 21.9548C-0.506476 22.7935 -0.284724 24.2384 2.44769 25.1419C5.18011 26.0455 8.35603 26.2323 11.1505 25.729C11.0707 25.729 11.3102 25.729 11.1505 25.729V22.8774L8.43588 23.8C7.39792 24.1355 6.35997 24.2194 5.32202 23.9677C4.5236 23.7161 4.68328 23.2129 5.64139 22.7935L11.1505 20.7806V17.6774L3.48565 20.4452C2.52754 20.7806 1.56943 21.2839 0.69116 21.9548ZM19.2146 9.37419V17.5097C22.4881 19.1871 25.0431 17.5097 25.0431 13.1484C25.0431 8.70323 23.5261 6.69032 19.1348 5.09677C16.8193 4.25806 14.4241 3.50323 12.0288 3V27.2387L17.6178 29V8.61935C17.6178 7.69677 17.6178 7.02581 18.2565 7.27742C19.1348 7.52903 19.2146 8.45161 19.2146 9.37419ZM29.5941 20.0258C27.2787 19.1871 24.8036 18.8516 22.4083 19.1032C21.0779 19.1906 19.8294 19.5869 18.5759 20.0258V23.2968L23.7656 21.2839C24.8036 20.9484 25.8415 20.8645 26.8795 21.1161C27.6779 21.3677 27.5182 21.871 26.5601 22.2903L18.5759 25.3935V28.5806L29.5941 24.3032C30.3925 23.9677 31.1111 23.5484 31.7499 22.8774C32.3088 22.0387 32.0692 20.8645 29.5941 20.0258Z">
+</path>
+</g>
+</svg>
+</div>
+</button>
+<h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
+<button class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors" id="stopAutoJb" onclick="clearInterval(autoJbInterval);">
+                Stop Auto Jailbreak
+            </button>
+<div class="compatibilityMessage">
+<p class="text-white/70 text-lg mt-4" id="PS4FW">-</p>
+<p class="text-white/70 text-lg mb-4" id="exploitChainLabel">-</p>
+</div>
+<a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center" href=".//" style="text-decoration: none;">
+<button class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                    payloads using a PayLoader - External link</button>
+</a>
+<!-- Jailbreak flavor options -->
+<div class="bg-gray-800 p-6 rounded-lg shadow-xl text-center" id="choosejb-initial">
+<h3 class="text-xl font-semibold mb-4" id="choose-exploit-title">Choose your Exploit</h3><p class="hr-arabic-subtitle" dir="rtl" lang="ar">اختر طريقة الاستغلال</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
+<label class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0" id="goldhen-label-initial">
+<input class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400" name="hen" onchange="saveJbFlavor(this.name, this.value)" type="radio" value="GoldHEN"/>
+<span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
+</label>
+<label class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto" id="PS4HEN-label-initial">
+<input class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400" name="hen" onchange="saveJbFlavor(this.name, this.value)" type="radio" value="PS4HEN"/>
+<span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
+</label>
+<label class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto" id="nexHEN-label-initial">
+<input class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400" name="hen" onchange="saveJbFlavor(this.name, this.value)" type="radio" value="nexHEN"/>
+<span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
+</label>
+</div>
+</div>
+<!-- Scroll Down Icon -->
+<button class="absolute bottom-10 cursor-pointer" id="scrollDown" onclick="ui.exploitScreen.scrollIntoView({block: 'end'});">
+<svg fill="currentColor" viewbox="0 0 512 512" width="30" xmlns="http://www.w3.org/2000/svg">
+<polyline points="112 184 256 328 400 184"></polyline>
+</svg>
+</button>
+</section>
+<!-- Exploit section -->
+<section class="flex w-full bg-gray-900 text-white transition-opacity duration-700" id="exploit-main-screen">
+<div class="grid md:grid-cols-2" id="exploitContainer">
+<!-- Exploit console panel -->
+<div class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full" id="exploit-status-panel">
+<div class="flex justify-between w-auto" style="align-items: baseline;">
+<h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
+<button class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer" id="successRate" onclick="clearStats()" style="white-space: nowrap;">
+                            Success rate
+                        </button>
+</div>
+<div class="flex-grow min-h-0 min-h-[150px] bg-black/50 p-4 rounded-lg overflow-y-auto mb-4 text-xs font-mono" dir="ltr" id="DebugConsole">
+<pre id="console"><center>--</center></pre>
+
+<section id="hr-jb-progress" data-state="idle" dir="ltr" aria-live="polite">
+ <div class="hrp-top">
+  <div class="hrp-title" id="hrp-title">HR Repair — Jailbreak Progress</div>
+  <div class="hrp-controls">
+   <button type="button" id="hrp-en" aria-pressed="true">English</button>
+   <button type="button" id="hrp-ar" aria-pressed="false">العربية</button>
+  </div>
+ </div>
+ <div class="hrp-state"><div class="hrp-spinner" aria-hidden="true"></div><div>
+  <div class="hrp-message" id="hrp-message">Ready</div>
+  <div class="hrp-detail" id="hrp-detail">Waiting for the jailbreak to start.</div>
+ </div></div>
+ <div class="hrp-track"><div class="hrp-fill" id="hrp-fill"></div></div>
+ <div class="hrp-steps">
+  <div class="hrp-step" data-step="0">1. Prepare</div>
+  <div class="hrp-step" data-step="1">2. Userland</div>
+  <div class="hrp-step" data-step="2">3. Kernel</div>
+  <div class="hrp-step" data-step="3">4. Payload / Verify</div>
+ </div>
+ <div class="hrp-foot" id="hrp-foot">Stages update from the exploit's own log messages. The bar is a stage indicator, not an exact percentage.</div>
+</section>
+
+</div>
+<!-- HEN Selector -->
+<div class="flex items-center justify-center" id="henSelection">
+<label class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500" id="goldhen-label-exploit">
+<input class="accent-blue-500 w-4 h-4 ml-2" name="hen2" onchange="saveJbFlavor(this.name, this.value)" type="radio" value="GoldHEN"/>
+<span class="text-base font-semibold text-white/90 select-none">GoldHEN</span>
+</label>
+<label class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500" id="PS4HEN-label-exploit">
+<input class="accent-blue-500 w-4 h-4 ml-2" name="hen2" onchange="saveJbFlavor(this.name, this.value)" type="radio" value="PS4HEN"/>
+<span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
+</label>
+<label class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500" id="nexHEN-label-exploit">
+<input class="accent-blue-500 w-4 h-4 ml-2" name="hen2" onchange="saveJbFlavor(this.name, this.value)" type="radio" value="nexHEN"/>
+<span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
+</label>
+</div>
+<div id="exploitActions">
+<button class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors" id="exploitRun">
+<svg aria-hidden="true" class="bi bi-play" fill="currentColor" height="25" viewbox="0 0 16 16" width="25" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z"></path>
+</svg>
+<span id="exploitRunLabel">Click to start</span>
+</button>
+<button class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors" id="autoJbTempStop">
+                            Pause Auto-Jailbreak Retries
+                        </button>
+</div>
+</div>
+<!-- Payloads section -->
+<div class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full" id="payloadsSection">
+<div class="flex justify-between">
+<div>
+<h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
+                                Payloads
+                            </h2>
+<header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
+<button class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" onclick="settingsPopup()" title="Settings">
+<svg class="bi bi-gear" fill="currentColor" height="25" viewbox="0 0 16 16" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"></path>
+<path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"></path>
+</svg>
+</button>
+<button class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" onclick="aboutPopup()" title="About">
+<svg fill="currentColor" height="25" viewbox="0 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z"></path>
+</svg>
+</button>
+<button class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white" onclick="themePopup()" title="Theme Customization">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<circle cx="13.5" cy="6.5" fill="currentColor" r=".5"></circle>
+<circle cx="17.5" cy="10.5" fill="currentColor" r=".5"></circle>
+<circle cx="8.5" cy="7.5" fill="currentColor" r=".5"></circle>
+<circle cx="6.5" cy="12.5" fill="currentColor" r=".5"></circle>
+<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z"></path>
+</svg>
+</button>
+</header>
+</div>
+<div class="flex items-center flex-col gap-2">
+<input class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center" id="ps4IpInput" placeholder="PS4 IP Address" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)" type="text"/>
+<select class="hidden p-1 text-center rounded font-semibold transition-colors text-white" id="ps4FwSelect" style="background: transparent;">
+<option hidden="" selected="">PS4 FW</option>
+<option value="4.50">4.50</option>
+<option value="4.55">4.55</option>
+<option value="4.70">4.70</option>
+<option value="4.71">4.71</option>
+<option value="4.72">4.72</option>
+<option value="4.73">4.73</option>
+<option value="4.71">4.71</option>
+<option value="4.74">4.74</option>
+<option value="5.00">5.00</option>
+<option value="5.01">5.01</option>
+<option value="5.03">5.03</option>
+<option value="5.05">5.05</option>
+<option value="5.07">5.07</option>
+<option value="5.50">5.50</option>
+<option value="5.53">5.53</option>
+<option value="5.55">5.55</option>
+<option value="5.56">5.56</option>
+<option value="6.00">6.00</option>
+<option value="6.02">6.02</option>
+<option value="6.20">6.20</option>
+<option value="6.50">6.50</option>
+<option value="6.51">6.51</option>
+<option value="6.70">6.70</option>
+<option value="6.71">6.71</option>
+<option value="6.72">6.72</option>
+<option value="7.00">7.00</option>
+<option value="7.01">7.01</option>
+<option value="7.02">7.02</option>
+<option value="7.50">7.50</option>
+<option value="7.51">7.51</option>
+<option value="7.55">7.55</option>
+<option value="8.00">8.00</option>
+<option value="8.01">8.01</option>
+<option value="8.03">8.03</option>
+<option value="8.50">8.50</option>
+<option value="8.52">8.52</option>
+<option value="9.00">9.00</option>
+<option value="9.03">9.03</option>
+<option value="9.04">9.04</option>
+<option value="9.50">9.50</option>
+<option value="9.51">9.51</option>
+<option value="9.60">9.60</option>
+<option value="10.00">10.00</option>
+<option value="10.01">10.01</option>
+<option value="10.50">10.50</option>
+<option value="10.70">10.70</option>
+<option value="10.71">10.71</option>
+<option value="11.00">11.00</option>
+<option value="11.02">11.02</option>
+<option value="11.50">11.50</option>
+<option value="11.52">11.52</option>
+<option value="12.00">12.00</option>
+<option value="12.02">12.02</option>
+<option value="12.50">12.50</option>
+<option value="12.52">12.52</option>
+<option value="13.00">13.00</option>
+<option value="13.02">13.02</option>
+<option value="13.04">13.04</option>
+<option value="13.50">13.50</option>
+<option value="13.52">13.52</option>
+<option value="14.00">14.00</option>
+<option value="14.02">14.02</option>
+<option value="14.04">14.04</option>
+<option value="14.05">14.05</option>
+</select>
+</div>
+</div>
+<div class="border-b border-gray-200 border-gray-700 w-full sticky top-0 bg-gray-800 z-10 tabs">
+<ul class="flex flex-wrap -mb-px text-sm font-medium text-center w-full" data-tabs-toggle="#default-tab-content" id="default-tab" role="tablist">
+<li class="flex-1" role="presentation">
+<button aria-controls="tools" aria-selected="false" class="w-full inline-block p-4 border-b-2 rounded-t-lg" data-tabs-target="#tools" id="tools-tab" role="tab" type="button">Tools</button>
+</li>
+<li class="flex-1" role="presentation">
+<button aria-controls="homebrew" aria-selected="false" class="w-full inline-block p-4 border-b-2 rounded-t-lg" data-tabs-target="#homebrew" id="homebrew-tab" role="tab" type="button">Homebrew</button>
+</li>
+<li class="flex-1" role="presentation">
+<button aria-controls="linux" aria-selected="false" class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300" data-tabs-target="#linux" id="linux-tab" role="tab" type="button">Linux</button>
+</li>
+<li class="hidden flex-1" id="advancedPayloadsTab" role="presentation">
+<button aria-controls="advanced" aria-selected="false" class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300" data-tabs-target="#advanced" id="advanced-tab" role="tab" type="button">Advanced</button>
+</li>
+<li class="hidden flex-1" id="customPayloadsTab" role="presentation">
+<button aria-controls="custom" aria-selected="false" class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300" data-tabs-target="#custom" id="custom-tab" role="tab" type="button">Custom</button>
+</li>
+</ul>
+</div>
+<div class="space-y-3 overflow-y-auto flex-grow max-h-[calc(100vh-250px)]" id="payloadsGrid" style="overflow-x: hidden !important;">
+<div class="bg-gray-800" id="default-tab-content">
+<div aria-labelledby="tools-tab" class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="tools" role="tabpanel">
+</div>
+<div aria-labelledby="homebrew-tab" class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="homebrew" role="tabpanel">
+</div>
+<div aria-labelledby="linux-tab" class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="linux" role="tabpanel">
+</div>
+<div aria-labelledby="advanced-tab" class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="advanced" role="tabpanel">
+</div>
+<div aria-labelledby="custom-tab" class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="custom" role="tabpanel">
+<p class="text-sm text-white/80 mb-2" id="customPayloadUpload">Upload a custom payload
+                                    file</p>
+<div class="flex gap-2">
+<input accept=".bin,.elf" class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500" id="customPayloadInput" style="width: 150px;" type="file"/>
+<button class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white" id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')">
+<svg clip-rule="evenodd" fill-rule="evenodd" image-rendering="optimizeQuality" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" viewbox="0 0 512 512.006" width="20px" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.671 160.968L498.394.692c8.503-3.038 15.951 4.41 12.915 12.915L351.027 500.328c-5.264 15.865-27.364 15.388-32.617-.357l-71.675-234.703-234.703-71.675c-15.889-5.275-16.073-27.373-.361-32.625zm13.952 16.188l226.175 69.064L465.84 32.177 25.623 177.156z" fill="#fff" fill-rule="nonzero"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<a class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center" hidden="" href=".//" style="text-decoration: none;">
+<button class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                            payloads using a payload loader - External link</button>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Popups -->
+<div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden" id="about-popup-overlay">
+<div class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md" id="about-popup">
+<h2 class="text-2xl font-bold">About HR Repair Exploit</h2>
+<div class="space-y-2 text-white/80">
+<p>Version: 2.0</p>
+<p>A feature rich exploit host to jailbreak your PS4</p>
+<p>Hosted on GitHub</p>
+</div>
+<div class="mt-4" id="PS4FWOK">
+<h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
+<div class="grid-cols-4 text-sm text-white/70 mb-4" id="listfw">
+<p id="fw450-507">4.50-5.07</p>
+<p id="fw67">6.7x</p>
+<p id="fw7">7.xx</p>
+<p id="fw8">8.xx</p>
+<p id="fw9">9.xx</p>
+<p id="fw10">10.xx</p>
+<p id="fw11">11.xx</p>
+<p id="fw12">12.xx</p>
+<p id="fw13">13.xx</p>
+<p id="fw140x">14.0x</p>
+<p id="fw1404">14.04</p>
+</div>
+</div>
+<small id="payloaderFirmwareSemiSupported">
+<i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
+</small>
+<h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
+<div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
+<p>abc</p>
+<p>sleirsgoevy</p>
+<p>TheFlow</p>
+<p>Flatz</p>
+<p>Al Azif</p>
+</div>
+<div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+<p>Nathan Fargo</p>
+<p>ufm42</p>
+<p>Egycnq</p>
+<p>Fire30</p>
+</div>
+<div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+<p>Jordy</p>
+<p>Sonic-Iso</p>
+<p>Feyzee61</p>
+<p>Raw Game</p>
+<p>m0zz</p>
+</div>
+<div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+<p>ArabPixel</p>
+<p>Dr.Yenyen</p>
+<p>Teligin174</p>
+<p>Payloads' devs</p>
+</div>
+<button class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="close-about" onclick="aboutPopup()">Close</button>
+</div>
+</div>
+<!-- Settings popup -->
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="settings-popup-overlay">
+<div class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto" id="settings-popup">
+<h2 class="text-2xl font-bold mb-4">HR Repair Exploit settings</h2>
+<!-- Choose GoldHEN version -->
+<div class="mb-4" id="chooseGoldHEN">
+<h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
+<div class="radio-group space-y-2">
+<label class="flex items-center text-white/80">
+<input name="goldhen" onchange="setGoldHENVer(this.value);" type="radio" value="GHv2.4b19"/>
+<p>GoldHEN v2.4b19 - </p>
+<pre id="latestVer"> Latest</pre>
+</label>
+<details>
+<summary>Other versions</summary>
+<label class="flex items-center text-white/80">
+<input name="goldhen" onchange="setGoldHENVer(this.value);" type="radio" value="GHv2.4b18.14"/>
+<p>GoldHEN v2.4b18.14</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="goldhen" onchange="setGoldHENVer(this.value);" type="radio" value="GHv2.4b18.13"/>
+<p>GoldHEN v2.4b18.13</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="goldhen" onchange="setGoldHENVer(this.value);" type="radio" value="GHv2.4b18.12"/>
+<p>GoldHEN v2.4b18.12</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="goldhen" onchange="setGoldHENVer(this.value);" type="radio" value="GHv2.4b18.10"/>
+<p>GoldHEN v2.4b18.10</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="goldhen" onchange="setGoldHENVer(this.value);" type="radio" value="GHv2.4b18.9"/>
+<p>GoldHEN v2.4b18.9</p>
+</label>
+</details>
+</div>
+</div>
+<div class="mb-4" id="chooseExploitChain">
+<h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">Exploit Chain</h3>
+<div class="radio-group space-y-2 flex flex-wrap">
+<label class="flex items-center text-white/80" id="modularLapseExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="0"/>
+<p id="modularLapse">PSFree Lapse Modular</p>
+</label>
+<label class="flex items-center text-white/80" id="bundleLapseExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="1"/>
+<p id="bundleLapse">PSFree Lapse Bundle</p>
+</label>
+<label class="flex items-center text-white/80" id="badHoistExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="2"/>
+<p id="badHoist">BadHoist</p>
+</label>
+<label class="flex items-center text-white/80" id="cssFontFaceNetCtrlExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="3"/>
+<p id="cssFontFaceNetCtrl">CSSFontFace Netctrl</p>
+</label>
+<label class="flex items-center text-white/80" id="cssFontFaceLapseExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="4"/>
+<p id="cssFontFaceLapse">CSSFontFace Lapse</p>
+</label>
+<label class="flex items-center text-white/80" id="slopKitLapseExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="5"/>
+<p id="slopKitLapse">Slopkit Lapse</p>
+</label>
+<label class="flex items-center text-white/80" id="slopKitNetCtrlExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="6"/>
+<p id="slopKitNetCtrl">Slopkit Netctrl</p>
+</label>
+<label class="flex items-center text-white/80" id="relapseExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="7"/>
+<p id="relapse">Slopkit Relapse</p>
+</label>
+<label class="flex items-center text-white/80" id="bpfDoubleFreeExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="8"/>
+<p id="bpfDoubleFree">Bpf Double Free</p>
+</label>
+<label class="flex items-center text-white/80" id="slopkitAfterglowExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="9"/>
+<p id="slopkitAfterglow">Slopkit Afterglow</p>
+</label>
+<label class="flex items-center text-white/80" id="wobkotLapseExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="10"/>
+<p id="wobkotLapse">Wobkot lapse</p>
+</label>
+<label class="flex items-center text-white/80" id="cssFontFaceAfterglow6xxExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="12"/>
+<p id="cssFontFaceAfterglow6xx">CSSFontFace Afterglow 6.xx</p>
+</label>
+<label class="flex items-center text-white/80" id="slopkitBlackpoolExp">
+<input name="exploitChain" onchange="exploitChain(this.value);" type="radio" value="13"/>
+<p id="slopkitBlackpool">Slopkit Blackpool</p>
+</label>
+</div>
+</div>
+<div class="mb-6" id="advancedPayloads">
+<h3 class="text-lg font-semibold mb-2" id="optionsHeader">Options</h3>
+<div class="radio-group flex flex-wrap mb-4">
+<label class="flex items-center text-white/80">
+<input id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)" type="checkbox"/>
+<p id="showAdvancedPayloads">Show Advanced Payloads</p>
+</label>
+</div>
+<div class="flex">
+<label class="flex items-center text-white/80" id="autoJbOption">
+<input id="autoJb" onclick="setAutoJb(this.checked)" type="checkbox"/>
+<p id="autoJbText">Auto Jailbreak</p>
+</label>
+<div id="autoJbTimer">
+<button aria-label="Increase delay" class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors" onclick="changeAutoJbTimer('+')">+</button>
+<p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+<button aria-label="Decrease delay" class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors" onclick="changeAutoJbTimer('-')">-</button>
+</div>
+</div>
+<label class="flex items-center text-white/80" id="autoJbContainer">
+<input id="autoJbRetry" onclick="setAutoJbRetry(this.checked)" type="checkbox"/>
+<p id="autoJbRetryText">Auto-Retry Jailbreak</p>
+</label>
+<label class="flex items-center text-white/80" id="reloadAfterJb">
+<input id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)" type="checkbox"/>
+<p id="reloadAfterJbText">Reload After a successful Jailbreak</p>
+</label>
+<label class="flex items-center text-white/80" id="bareboneJBOption">
+<input id="bareboneJBInput" onclick="setBareboneJB(this.checked)" type="checkbox"/>
+<p id="bareboneJB">Barebone Jailbreak Experience</p>
+</label>
+</div>
+<button class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="scanPayLoader" onclick="ipGuess()">
+                Scan for payload loader server
+            </button>
+<button class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors" id="shutdownServerBtn" onclick="shutdownServer()">
+                Shutdown Server
+            </button>
+<button class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="close-settings" onclick="settingsPopup()">Close</button>
+</div>
+</div>
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="theme-popup-overlay">
+<div class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto" id="theme-popup">
+<h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
+<!-- Language chooser -->
+<div class="mb-6" id="chooselang">
+<h3 class="text-lg font-semibold mb-2">Language</h3>
+<div class="radio-group space-y-2 flex flex-wrap">
+<!-- Language options -->
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="en"/>
+<p>English</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="fa"/>
+<p>فارسی</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value); " type="radio" value="ar"/>
+<p>العربية</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value); " type="radio" value="ru"/>
+<p>Русский</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="es"/>
+<p>Español</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="tr"/>
+<p>Türkçe</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="de"/>
+<p>Deutsch</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="zh-cn"/>
+<p>简体中文</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="pt-br"/>
+<p>Português (Brasil)</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="az"/>
+<p>Azərbaycan</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="vi-vn"/>
+<p>Tiếng Việt</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="idn"/>
+<p>Bahasa Indonesia</p>
+</label>
+<label class="flex items-center text-white/80">
+<input class="ml-2" name="language" onchange="saveLanguage(this.value);" type="radio" value="ja"/>
+<p>日本語</p>
+</label>
+</div>
+</div>
+<div class="mb-4 flex" id="chooseTheme">
+<h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
+<div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
+<label class="flex items-center text-white/80">
+<input name="theme" onchange="setLayout(this.value);" type="radio" value="index"/>
+<p id="defaultTheme">Default</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="theme" onchange="setLayout(this.value);" type="radio" value="compact"/>
+<p id="compactTheme">Compact</p>
+</label>
+</div>
+<!-- Color  -->
+<h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
+<div class="radio-group space-y-2 flex flex-wrap" id="colors">
+<label class="flex items-center text-white/80">
+<input name="colorTheme" onchange="setTheme(this.value);" type="radio" value="default"/>
+<p id="defaultColor">Default</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="colorTheme" onchange="setTheme(this.value);" type="radio" value="vibrant"/>
+<p id="vibrantColor">Vibrant</p>
+</label>
+<label class="flex items-center text-white/80">
+<input name="colorTheme" onchange="setTheme(this.value);" type="radio" value="catppuccino"/>
+<p id="catppuccinoColor">Catppuccino</p>
+</label>
+</div>
+</div>
+<button class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="close-theme" onclick="themePopup()">Close</button>
+</div>
+</div>
+<div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden" id="choose-fanThreshold-overlay">
+<div class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md" id="choose-fanThreshold">
+<h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
+<div class="space-y-2 text-white/80">
+<p>Sets the temperature threshold where the fan will kick into turbo.</p>
+</div>
+<div class="mt-6">
+<h3 class="text-l font-bold mb-4">Select a temperature</h3>
+<div class="flex justify-around gap-2 text-sm text-white/70 w-full">
+<button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60" onclick="loadFanThreshold(this.id);">60°C</button>
+<button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70" onclick="loadFanThreshold(this.id);">70°C</button>
+<button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80" onclick="loadFanThreshold(this.id);">80°C</button>
+<button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85" onclick="loadFanThreshold(this.id);">85°C</button>
+</div>
+</div>
+<div class="flex justify-center gap-2 flex-col" id="defaultTempDiv">
+<small class="text-center">↑</small>
+<small class="text-center" id="defaultTemp">Default</small>
+</div>
+<button class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="close-fanChoose" onclick="chooseFanThreshold()">
+                Close</button>
+</div>
+</div>
+<script>
+        // Global Error Tracker
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+
+            if (errorConsole.textContent.trim() === '--') {
+                errorConsole.textContent = '';
+            }
+
+            var entry = document.createElement('span');
+            entry.style.color = '#f87171';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+
+            var consolePanel = document.getElementById('DebugConsole');
+            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
+        }
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'No stack trace';
+            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            console.error('[onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('Error: ' + msg, details);
+            return true;
+        };
+
+        // Catch unhandled promise rejections
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error
+                ? reason.message + '\n\nStack:\n' + reason.stack
+                : String(reason);
+            console.error('[unhandledrejection]', reason);
+            reportGlobalError('Unhandled Promise Rejection:', msg);
+        });
+
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
+
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        // Load 6.7x entrypoint if needed conditionally
+        // This MUST run before DOMContentLoaded for the exploit timing to work.
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+    </script>
+<script src="./includes/js/storage.js"></script>
+<script src="./includes/js/testMode.js"></script>
+<script src="./includes/js/firmware.js"></script>
+<script src="./includes/js/utilities.js"></script>
+<script src="./includes/js/HENs.js"></script>
+<script src="./includes/js/checkFw.js"></script>
+<!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
+<script id="main-logic-loader">
+        (function () {
+            var isPS4Legacy = navigator.userAgent.indexOf('PlayStation 4') !== -1;
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+<script src="./includes/js/initial.js"></script>
+<script src="./includes/js/cache.js"></script>
+<script src="./includes/js/deliverPayload.js"></script>
+<script src="./includes/js/payloadsList.js"></script>
+<script src="./includes/js/design.js"></script>
+<script src="./includes/js/language.js"></script>
+<script src="./includes/js/autoJbRetry.js"></script>
+<script src="./includes/js/events.js"></script>
+<script src="./includes/js/payloadsHandler.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+        });
+    </script>
+<script src="./includes/js/hr-progress.js"></script>
+</body>
+</html>

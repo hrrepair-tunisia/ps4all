@@ -1,0 +1,15 @@
+{
+  "name": "hr-repair-exploit",
+  "version": "1.5.2",
+  "description": "HR Repair Exploit - PS4 jailbreak interface",
+  "main": "index.html",
+  "scripts": {
+    "build": "babel includes/js/jailbreak.js --out-file includes/js/jailbreak-legacy.js --presets=@babel/preset-env",
+    "watch": "babel includes/js/jailbreak.js --out-file includes/js/jailbreak-legacy.js --presets=@babel/preset-env --watch"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.24.1",
+    "@babel/core": "^7.24.1",
+    "@babel/preset-env": "^7.24.1"
+  }
+}
